@@ -21,6 +21,7 @@ import { useSearchParam } from 'react-use'
 import type * as types from '@/lib/types'
 import * as config from '@/lib/config'
 import { formatDateDe } from '@/lib/format-date-de'
+import { getPageDescription } from '@/lib/get-page-description'
 import { mapImageUrl } from '@/lib/map-image-url'
 import { getCanonicalPageUrl, mapPageUrl } from '@/lib/map-page-url'
 import { searchNotion } from '@/lib/search-notion'
@@ -296,9 +297,7 @@ export function NotionPage({
     block
   )
 
-  const socialDescription =
-    getPageProperty<string>('Description', block, recordMap) ||
-    config.description
+  const socialDescription = getPageDescription(block, recordMap, title)
 
   return (
     <>
