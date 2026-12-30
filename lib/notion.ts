@@ -290,6 +290,22 @@ function sortCollectionQueryResults(recordMap: ExtendedRecordMap): void {
   }
 }
 
+// react-notion-x builds an image url from the signed url and appends the
+// block's `space_id`. either one makes it differ from the key of the preview
+// image, and without a preview image the component falls back to a plain <img>:
+// the visitor's browser contacts notion directly, and a signed url expires.
+// notion's image endpoint needs neither, so drop both. files and pdfs do need
+// their signature and are left alone.
+function normalizeImageSources(recordMap: ExtendedRecordMap): void {
+  for (const blockId of Object.keys(recordMap.block)) {
+    const block = getBlockValue(recordMap.block[blockId]) as any
+    if (block?.type !== 'image') continue
+
+    delete block.space_id
+    delete recordMap.signed_urls?.[blockId]
+  }
+}
+
 export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
   let recordMap = await notion.getPage(pageId)
 
@@ -321,6 +337,9 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
   // wholesale. filter first so the sort only has to touch what survives.
   filterCollectionQueryResults(recordMap)
   sortCollectionQueryResults(recordMap)
+
+  // before the preview images, their lookup key is derived from the image url
+  normalizeImageSources(recordMap)
 
   if (isPreviewImageSupportEnabled) {
     const previewImageMap = await getPreviewImageMap(recordMap)
