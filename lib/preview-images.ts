@@ -5,7 +5,7 @@ import {
   type PreviewImage,
   type PreviewImageMap
 } from 'notion-types'
-import { getPageImageUrls, normalizeUrl } from 'notion-utils'
+import { getBlockValue, getPageImageUrls, normalizeUrl } from 'notion-utils'
 import pMap from 'p-map'
 import pMemoize from 'p-memoize'
 
@@ -14,12 +14,47 @@ import { db } from './db'
 import { mapImageUrl } from './map-image-url'
 import { USER_AGENT } from './user-agent'
 
+// `getPageImageUrls` skips images stored in a database property, which is
+// where our card covers live ("Featured Image"). react-notion-x only renders
+// through next/image when a preview entry exists; without one it emits a plain
+// <img> and every visitor's browser contacts notion directly, which also sets
+// a cloudflare cookie. The url must be built exactly like the collection card
+// does it, because it is the lookup key.
+function getFilePropertyImageUrls(recordMap: ExtendedRecordMap): string[] {
+  const urls: string[] = []
+
+  for (const blockId of Object.keys(recordMap.block)) {
+    const block = getBlockValue(recordMap.block[blockId]) as any
+    if (block?.parent_table !== 'collection') continue
+
+    const collection = getBlockValue(
+      recordMap.collection[block.parent_id]
+    ) as any
+
+    for (const [propertyId, schema] of Object.entries<any>(
+      collection?.schema || {}
+    )) {
+      if (schema?.type !== 'file') continue
+
+      // a card only ever shows the first file
+      const file = block.properties?.[propertyId]?.find(
+        (value: any) => value.length === 2
+      )
+      const url = mapImageUrl(file?.[1]?.[0]?.[1], block)
+      if (url) urls.push(url)
+    }
+  }
+
+  return urls
+}
+
 export async function getPreviewImageMap(
   recordMap: ExtendedRecordMap
 ): Promise<PreviewImageMap> {
   const urls: string[] = getPageImageUrls(recordMap, {
     mapImageUrl
   })
+    .concat(getFilePropertyImageUrls(recordMap))
     .concat([defaultPageIcon, defaultPageCover].filter(Boolean))
     .filter(Boolean)
 
