@@ -8,6 +8,7 @@ import {
 import RSS from 'rss'
 
 import * as config from '@/lib/config'
+import { getPageDescription } from '@/lib/get-page-description'
 import { getSiteMap } from '@/lib/get-site-map'
 import { getSocialImageUrl } from '@/lib/get-social-image-url'
 import { getCanonicalPageUrl } from '@/lib/map-page-url'
@@ -60,9 +61,7 @@ export const getServerSideProps: GetServerSideProps = async ({ req, res }) => {
     }
 
     const title = getBlockTitle(block, recordMap) || config.name
-    const description =
-      getPageProperty<string>('Description', block, recordMap) ||
-      config.description
+    const description = getPageDescription(block, recordMap, title)
     const url = getCanonicalPageUrl(config.site, recordMap)(pageId)
 
     // 'Publication Date' is the actual property name in the notion database;
