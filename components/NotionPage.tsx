@@ -12,6 +12,9 @@ import {
   NotionRenderer,
   useNotionContext
 } from 'react-notion-x'
+// not lazy like the components below: nearly every page needs it, and behind
+// `dynamic` react failed to hydrate it (error #418) and rebuilt it client-side
+import { Collection } from 'react-notion-x/third-party/collection'
 import { EmbeddedTweet, TweetNotFound, TweetSkeleton } from 'react-tweet'
 import { useSearchParam } from 'react-use'
 
@@ -107,9 +110,6 @@ const Code = dynamic(() =>
   })
 )
 
-const Collection = dynamic(() =>
-  import('react-notion-x/third-party/collection').then((m) => m.Collection)
-)
 const Equation = dynamic(() =>
   import('react-notion-x/third-party/equation').then((m) => m.Equation)
 )
