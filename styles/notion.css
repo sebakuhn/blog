@@ -55,6 +55,56 @@
   gap: 0.5rem;
 }
 
+/* Wordmark and menu do not fit next to each other on a phone and used to
+   overlap. Two rows instead: wordmark plus icons, links below. The menu shares
+   a container with the icons, `display: contents` lets them sit in different
+   rows. */
+@media only screen and (max-width: 640px) {
+  .notion {
+    --notion-header-height: 84px;
+  }
+
+  .notion-header .notion-nav-header {
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-start;
+    gap: 2px 0;
+  }
+
+  .notion-header .notion-nav-header-rhs {
+    display: contents;
+  }
+
+  .notion-header .breadcrumbs:not(.notion-nav-header-rhs) {
+    flex: 1 0 auto;
+    height: auto;
+  }
+
+  /* forced line break between the icons and the links */
+  .notion-header .notion-nav-header-rhs::after {
+    content: '';
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .notion-header .notion-nav-header-rhs > a {
+    order: 2;
+    margin: 1px 6px 1px 0;
+  }
+
+  .notion-header .notion-nav-header-rhs > .button {
+    padding: 8px 6px;
+  }
+
+  .notion-header .notion-nav-header-rhs > div.button {
+    padding: 8px 12px;
+  }
+
+  .notion-header-anchor {
+    top: -92px;
+  }
+}
+
 /* The starter kit ships minmax(360px) with a 6vmin gap. That needs 788px for
    two columns, which only the root page has (`.index-page` widens it to 900px);
    every other page is capped at 720px above and fell back to a single
