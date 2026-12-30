@@ -1,35 +1,35 @@
+import Link from 'next/link'
+
 import type * as types from '@/lib/types'
+import * as config from '@/lib/config'
+import { useDarkMode } from '@/lib/use-dark-mode'
 
 import { PageHead } from './PageHead'
 import styles from './styles.module.css'
 
-export function Page404({ site, pageId, error }: types.PageProps) {
-  const title = site?.name || 'Notion Page Not Found'
+export function Page404({ site }: types.PageProps) {
+  // sets the body class; nothing else on this page would
+  useDarkMode()
 
   return (
     <>
-      <PageHead site={site} title={title} />
+      <PageHead
+        site={site}
+        title={`Seite nicht gefunden – ${config.name}`}
+        description='Diese Seite gibt es nicht oder nicht mehr.'
+      />
 
       <div className={styles.container}>
         <main className={styles.main}>
-          <h1>Notion Page Not Found</h1>
+          <h1>Seite nicht gefunden</h1>
 
-          {error ? (
-            <p>{error.message}</p>
-          ) : (
-            pageId && (
-              <p>
-                Make sure that Notion page &quot;{pageId}&quot; is publicly
-                accessible.
-              </p>
-            )
-          )}
+          <p>Diese Seite gibt es nicht oder nicht mehr.</p>
 
-          <img
-            src='/404.png'
-            alt='404 Not Found'
-            className={styles.errorImage}
-          />
+          <p>
+            <Link href='/' className={styles.errorLink}>
+              Zur Startseite
+            </Link>
+          </p>
         </main>
       </div>
     </>
