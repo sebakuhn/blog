@@ -242,8 +242,17 @@ body {
   display: none;
 }
 
-/* Navigation links. Only the anchors — the theme toggle and the search button
-   sit in the same container and are icon-only divs. */
+/* Keyboard focus. Only shown when navigating by keyboard. react-notion-x
+   removes every outline inside `.notion`, hence the longer selectors. */
+:focus-visible,
+.notion *:focus-visible,
+.notion-toggle > summary:focus-visible {
+  outline: 2px solid var(--t-accent);
+  outline-offset: 2px;
+}
+
+/* Navigation links. Only the anchors — the theme toggle sits in the same
+   container and is an icon-only button. */
 .notion-header .notion-nav-header-rhs a.breadcrumb {
   font-size: 0.95rem;
   font-weight: 500;
