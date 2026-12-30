@@ -23,6 +23,7 @@ import { getCanonicalPageUrl, mapPageUrl } from '@/lib/map-page-url'
 import { searchNotion } from '@/lib/search-notion'
 import { useDarkMode } from '@/lib/use-dark-mode'
 
+import { ConsentEmbed } from './ConsentEmbed'
 import { Footer } from './Footer'
 import { Loading } from './Loading'
 import { NotionPageHeader } from './NotionPageHeader'
@@ -187,6 +188,7 @@ const notionRendererComponents: Partial<NotionComponents> = {
   Equation,
   Pdf,
   Modal,
+  Embed: ConsentEmbed,
   Tweet,
   Header: NotionPageHeader,
   propertyLastEditedTimeValue,
