@@ -1,9 +1,14 @@
 import type * as types from 'notion-types'
 import cs from 'classnames'
 import * as React from 'react'
-import { Breadcrumbs, Header, Search, useNotionContext } from 'react-notion-x'
+import { Header, Search, useNotionContext } from 'react-notion-x'
 
-import { isSearchEnabled, navigationLinks, navigationStyle } from '@/lib/config'
+import {
+  isSearchEnabled,
+  name,
+  navigationLinks,
+  navigationStyle
+} from '@/lib/config'
 import { MoonIcon } from '@/lib/icons/moon'
 import { SunIcon } from '@/lib/icons/sun'
 import { useDarkMode } from '@/lib/use-dark-mode'
@@ -46,7 +51,14 @@ export function NotionPageHeader({
   return (
     <header className='notion-header'>
       <div className='notion-nav-header'>
-        <Breadcrumbs block={block} rootOnly={true} />
+        {/* Not react-notion-x's <Breadcrumbs>: posts live in a database, so it
+            finds no parent page for them and shows the post's own title,
+            unlinked, instead of a way back to the home page. */}
+        <div className='breadcrumbs'>
+          <components.PageLink href='/' className='breadcrumb'>
+            {name}
+          </components.PageLink>
+        </div>
 
         <div className='notion-nav-header-rhs breadcrumbs'>
           {navigationLinks
