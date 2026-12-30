@@ -14,6 +14,12 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
   try {
     const props = await resolveNotionPage(domain, rawPageId)
 
+    // answer with a real 404 instead of rendering the error with status 200.
+    // revalidate, so a page that is published later still shows up.
+    if (props.error?.statusCode === 404) {
+      return { notFound: true, revalidate: 10 }
+    }
+
     return { props, revalidate: 10 }
   } catch (err) {
     console.error('page error', domain, rawPageId, err)
@@ -28,7 +34,7 @@ export async function getStaticPaths() {
   if (isDev) {
     return {
       paths: [],
-      fallback: true
+      fallback: 'blocking'
     }
   }
 
@@ -45,7 +51,9 @@ export async function getStaticPaths() {
 
   const staticPaths = {
     paths: allPageIds.map((pageId) => ({ params: { pageId } })),
-    fallback: true
+    // not `true`: that sends the loading state with status 200 before it is
+    // known whether the page exists
+    fallback: 'blocking' as const
   }
 
   if (isDev) {
