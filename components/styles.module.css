@@ -17,11 +17,9 @@
 
   font-size: 16px;
   line-height: 1.5;
-  color: rgb(55, 53, 47);
-  caret-color: rgb(55, 53, 47);
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica,
-    'Apple Color Emoji', Arial, sans-serif, 'Segoe UI Emoji', 'Segoe UI Symbol';
+  color: var(--fg-color);
+  caret-color: var(--fg-color);
+  font-family: var(--notion-font);
   background-color: var(--bg-color);
 }
 
@@ -30,7 +28,7 @@
   display: block;
   width: 24px;
   height: 24px;
-  color: rgba(55, 53, 47, 0.4);
+  color: var(--fg-color-2);
 }
 
 .main {
@@ -38,11 +36,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  text-align: center;
 }
 
-.errorImage {
-  max-width: 100%;
-  width: 640px;
+.errorLink {
+  color: var(--t-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .footer {
