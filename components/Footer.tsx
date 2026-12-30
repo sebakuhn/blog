@@ -42,7 +42,7 @@ export function FooterImpl() {
             href='#'
             role='button'
             onClick={onToggleDarkMode}
-            title='Toggle dark mode'
+            title='Hell/Dunkel umschalten'
           >
             {isDarkMode ? <MoonIcon /> : <SunIcon />}
           </a>
