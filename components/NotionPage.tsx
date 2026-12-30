@@ -1,6 +1,6 @@
 import cs from 'classnames'
 import dynamic from 'next/dynamic'
-import Image from 'next/legacy/image'
+import Image, { type ImageProps } from 'next/legacy/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { type PageBlock } from 'notion-types'
@@ -152,6 +152,13 @@ const propertyLastEditedTimeValue = (
   return defaultFn()
 }
 
+// react-notion-x 7.12 hardcodes `unoptimized` for image blocks, which makes the
+// visitor's browser load them from notion directly. always proxy them through
+// next/image instead, the privacy policy relies on it.
+function OptimizedImage(props: ImageProps) {
+  return <Image {...props} unoptimized={false} />
+}
+
 const propertyDateValue = (
   { data }: any,
   defaultFn: () => React.ReactNode
@@ -181,7 +188,7 @@ const propertyTextValue = (
 }
 
 const notionRendererComponents: Partial<NotionComponents> = {
-  nextLegacyImage: Image,
+  nextLegacyImage: OptimizedImage,
   nextLink: Link,
   Code,
   Collection,
