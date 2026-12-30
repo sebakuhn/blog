@@ -97,6 +97,22 @@
   border-bottom: 0 none;
 }
 
+/* next/image wraps the cover in an inline-block span sized by the image's own
+   ratio. Stretch it over the fixed-height box so `object-fit: cover` crops
+   against the card. The !important is needed against its inline styles. */
+.notion-collection-card-cover .notion-property-file,
+.notion-collection-card-cover .notion-property-file > span {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* The menu pages are direct children of the root page in Notion, which renders
+   each as a link at the bottom. The header already links to them. */
+.index-page .notion-page-content-inner > .notion-page-link {
+  display: none;
+}
+
 .notion-collection-card-body {
   padding: 10px;
 }
