@@ -28,12 +28,16 @@ function ToggleThemeButton() {
   }, [toggleDarkMode])
 
   return (
-    <div
+    <button
+      type='button'
       className={cs('breadcrumb', 'button', !hasMounted && styles.hidden)}
       onClick={onToggleTheme}
+      aria-label='Dunkles Design'
+      aria-pressed={hasMounted && isDarkMode}
+      title='Hell/Dunkel umschalten'
     >
       {hasMounted && isDarkMode ? <MoonIcon /> : <SunIcon />}
-    </div>
+    </button>
   )
 }
 
