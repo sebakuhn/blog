@@ -1,7 +1,8 @@
 import type { GetServerSideProps } from 'next'
+import { getBlockValue, uuidToId } from 'notion-utils'
 
 import type { SiteMap } from '@/lib/types'
-import { host } from '@/lib/config'
+import { host, rootNotionPageId } from '@/lib/config'
 import { getSiteMap } from '@/lib/get-site-map'
 
 export const getServerSideProps: GetServerSideProps = async ({ req, res }) => {
@@ -31,19 +32,25 @@ export const getServerSideProps: GetServerSideProps = async ({ req, res }) => {
   }
 }
 
+// the root page is already listed as "/", and a bare database view is only the
+// raw source of the blog gallery
+const isListed = (siteMap: SiteMap, pageId: string) => {
+  if (uuidToId(pageId) === uuidToId(rootNotionPageId)) return false
+
+  const block = getBlockValue(siteMap.pageMap[pageId]?.block[pageId])
+  return block?.type !== 'collection_view_page'
+}
+
 const createSitemap = (siteMap: SiteMap) =>
   `<?xml version="1.0" encoding="UTF-8"?>
   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-      <loc>${host}</loc>
-    </url>
-
-    <url>
       <loc>${host}/</loc>
     </url>
 
-    ${Object.keys(siteMap.canonicalPageMap)
-      .map((canonicalPagePath) =>
+    ${Object.entries(siteMap.canonicalPageMap)
+      .filter(([, pageId]) => isListed(siteMap, pageId))
+      .map(([canonicalPagePath]) =>
         `
           <url>
             <loc>${host}/${canonicalPagePath}</loc>
