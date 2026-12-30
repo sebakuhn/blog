@@ -55,6 +55,15 @@
   gap: 0.5rem;
 }
 
+/* the theme toggle is a real button, drop the browser's own styling */
+.notion-header button.breadcrumb {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
 /* Wordmark and menu do not fit next to each other on a phone and used to
    overlap. Two rows instead: wordmark plus icons, links below. The menu shares
    a container with the icons, `display: contents` lets them sit in different
@@ -96,7 +105,7 @@
     padding: 8px 6px;
   }
 
-  .notion-header .notion-nav-header-rhs > div.button {
+  .notion-header .notion-nav-header-rhs > button.button {
     padding: 8px 12px;
   }
 
