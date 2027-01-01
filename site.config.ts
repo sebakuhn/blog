@@ -11,8 +11,8 @@ export default siteConfig({
   // basic site info (required)
   name: 'Sebastian Kuhn',
   // must match the actually reachable domain; baked into canonical URLs,
-  // og:image, RSS and sitemap at build time -- switch to sebakuhn.de on cutover
-  domain: 'blog-one-sage.vercel.app',
+  // og:image, RSS and sitemap at build time. www redirects here (vercel)
+  domain: 'sebakuhn.de',
   author: 'Sebastian Kuhn',
 
   // feeds the RSS `<language>` tag; without it `lib/config.ts` falls back to
